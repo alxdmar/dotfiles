@@ -1,0 +1,200 @@
+* {
+    font-family: 'DejaVu Sans', 'Font Awesome 6 Free', 'Font Awesome 6 Brand', monospace;
+    letter-spacing: 1px;
+    font-size: 10px;
+}
+
+*{
+	padding: 0px 2px;
+	margin: 0px;
+}
+
+window#waybar {
+    background-color: rgba(40, 40, 40, 0.8);
+    border-bottom: #000000;
+    color: #ebdbb2;
+    transition-property: background-color;
+    transition-duration: .5s;
+    min-height: 10px;
+    padding: 0px; } window#waybar.hidden {
+    opacity: 0.2;
+}
+
+
+button {
+    /* Use box-shadow instead of border so the text isn't offset */
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    font-family: "Comic Shanns"
+}
+
+/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
+button:hover {
+    background: rgba(146, 131, 116, 0.9);
+    color: #ebdbb2;
+    box-shadow: none;
+}
+
+#workspaces button {
+    padding: 0px;
+    background-color: #665c54;
+    color: #1d2021;
+}
+
+#workspaces button:hover {
+    background-color: #79740e;
+}
+
+#workspaces button.focused, #workspaces button.active {
+    background-color: #689d68;
+    color: #ebdbb2;
+    box-shadow: inset 0 -1px #282828;
+}
+
+#workspaces button.urgent {
+    background-color: #cc241d;
+}
+
+#mode {
+    background-color: #af3a03;
+    box-shadow: none;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon,
+#mpd {
+    padding: 0 10px;
+    color: #ffffff;
+}
+
+#window,
+#workspaces {
+    margin: 0px;
+}
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+#clock {
+    background-color: rgba(40, 40, 40, 0.8);
+    letter-spacing: 2px;
+    color: #ebdbb2;
+}
+
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+#power-profiles-daemon {
+    padding-right: 15px;
+}
+
+#power-profiles-daemon.performance {
+    background-color: #9d0006;
+    color: #ebdbb2;
+}
+
+#power-profiles-daemon.balanced {
+    background-color: #83a598;
+    color: #ebdbb2;
+}
+
+#power-profiles-daemon.power-saver {
+    background-color: #689d6a;
+    color: #ebdbb2;
+}
+
+label:focus {
+    background-color: #000000;
+}
+
+#cpu {
+    background-color: #af3a03;
+    color: #ebdbb2;
+}
+
+#memory {
+    background-color: #8f3f71;
+    color: #ebdbb2;
+}
+
+#disk {
+    background-color: #427b58;
+    color: #ebdbb2;
+}
+
+#network {
+    background-color: #076678;
+    color: #ebdbb2;
+}
+
+#network.disconnected {
+    background-color: #3c3836;
+}
+
+#pulseaudio {
+    background-color: #b57614;
+    color: #282828;
+}
+
+#pulseaudio.muted {
+    background-color: #3c3836;
+    color: #fabd2f;
+}
+
+#temperature {
+    background-color: #98971a;
+    color: #ebdbb2;
+}
+
+#temperature.critical {
+    background-color: #9d0006;
+}
+
+#tray {
+    background-color: #2980b9;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #282828;
+}
+
+#idle_inhibitor {
+    background-color: #3c3836;
+}
+
+#idle_inhibitor.activated {
+    background-color: #79740e;
+    color: #2d3436;
+}
+

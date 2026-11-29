@@ -1,0 +1,38 @@
+# vim: ft=i3config
+# Bindings
+#
+# Variables for programms
+set $term alacritty
+set $browser brave-origin
+
+# Terminal
+bindsym $mod+Return exec $term
+
+# Browser
+bindsym $mod+b exec $browser
+
+# Youtube
+bindsym $mod+y exec freetube
+
+# Music
+bindsym $mod+m exec rhythmbox
+
+# Vms
+bindsym $mod+x exec remmina
+
+# Take Screenshot
+bindsym $mod+s exec grim -g "$(slurp -o)" ~/img/screenshot_$(date +%Y%m%d_%H%M%S).png
+
+# Open Dmenu to choose a program to lauch
+bindsym $mod+d exec wofi --show drun --allow-images --prompt "search"
+
+# suspend
+bindsym $mod+Shift+Delete exec power_management_wofi.sh
+##bindsym $mod+Shift+Delete exec sh -c "out=\$(printf '\n' | wofi --show dmenu -p 'PRESS ENTER TO SUSPEND (ESC TO CANCEL)' --lines 1) && [ -z \"\$out\" ] && systemctl suspend"
+
+
+# Suspend with dmenu
+##bindsym $mod+Shift+Delete exec sh -c "out=\$(printf '\n' | wmenu -n '#282828' -N '#282828' -s '#1d2021' -S '#282828' -f 'ComicShanns Mono Nerd Font 12' -p 'PRESS ENTER TO SUSPEND (ESC TO CANCEL)') && [ -z \"\$out\" ] && systemctl suspend"
+
+# launcher with dmenu
+##bindsym $mod+d exec wmenu-run -n '#D79921'  -N '#282828' -s '#1d2021' -S '#689d68' -f 'ComicShanns Mono Nerd Font 12' -p 'search'

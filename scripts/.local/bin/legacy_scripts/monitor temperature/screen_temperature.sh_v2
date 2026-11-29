@@ -1,0 +1,14 @@
+#!/bin/bash
+# Los buses para ejecutar en ddcutils
+MON=(1 3)
+
+for BUS in "${MON[@]}"; do
+
+    TMON=$(ddcutil --terse getvcp 14 --bus $BUS | awk '{print $4}')
+
+    if [ "$TMON" == "x02" ]; then
+        ddcutil setvcp 14 0x0e --bus $BUS --noverify
+    else
+        ddcutil setvcp 14 0x02 --bus $BUS --noverify
+    fi
+done

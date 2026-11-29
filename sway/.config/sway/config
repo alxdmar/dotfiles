@@ -1,0 +1,35 @@
+## config files for sway from alxdmar.
+#
+# Set Modifier Key
+set $mod Mod4
+
+# Reload the configuration file
+bindsym $mod+Shift+r reload
+
+# Input
+include ~/.config/sway/input
+
+#bindings
+include ~/.config/sway/shortcuts
+
+# Colors
+include ~/.config/sway/colors
+
+# Monitors
+include ~/.config/sway/monitors
+
+# Moving around:
+include ~/.config/sway/moves
+
+# Workspaces:
+include ~/.config/sway/workspaces
+
+# Windows
+include ~/.config/sway/windows
+
+# Status Bar:
+bar {
+    id bar-0
+    swaybar_command waybar
+}
+

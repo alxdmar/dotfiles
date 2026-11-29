@@ -1,0 +1,6 @@
+# vim: ft=swayconfig
+#change keyboard layout and lenguaje
+input * {
+xkb_layout "us"
+xkb_variant "altgr-intl"
+}

@@ -1,0 +1,170 @@
+## config de alxdmar
+default_border pixel 2
+default_floating_border pixel 2
+set $mod Mod4
+
+input * {
+xkb_layout "us"
+xkb_variant "altgr-intl"
+}
+
+set $left h
+set $down j
+set $up k
+set $right l
+
+bindsym $mod+d exec wmenu-run -n '#D79921'  -N '#282828' -s '#1d2021' -S '#689d68' -f 'ComicShanns Mono Nerd Font 12' -p 'search'
+
+set $term kitty
+
+#bindings
+
+bindsym $mod+Return exec $term
+bindsym $mod+b exec brave-browser
+bindsym $mod+m exec rhythmbox
+bindsym $mod+x exec remmina
+bindsym $mod+s exec grim
+
+bindsym $mod+Tab exec --no-startup-id ~/.scripts/rotate_len.sh
+bindsym $mod+Shift+Tab exec --no-startup-id ~/.scripts/rotate_nec.sh
+
+bindsym $mod+bracketright exec --no-startup-id ~/.scripts/light.sh up
+bindsym $mod+bracketleft exec --no-startup-id ~/.scripts/light.sh down
+
+bindsym $mod+Shift+bracketleft exec pkill gammastep
+bindsym $mod+Shift+bracketright exec gammastep -O 4500
+
+bindsym $mod+f fullscreen
+
+bindsym $mod+Shift+q kill
+
+# Close sesion
+bindsym $mod+Shift+BackSpace exit
+
+#Dmenu
+#bindsym $mod+d exec $menu
+
+# splits
+    bindsym $mod+period splith
+    bindsym $mod+comma splitv
+
+
+# Colors
+# class                 border  backgr. text    indicator child_border
+client.focused          #689d68 #689d68 #504945 #b16286   #689d68
+client.focused_inactive #458588 #458588 #d79921 #b16286   #504945
+client.unfocused        #458588 #458588 #d79921 #b16286   #504945
+client.urgent           #cc241d #cc241d #ffffff #cc241d   #cc241d
+client.background       #ffffff
+
+
+# Monitor outputs
+output DP-1 resolution 1920x1200 position 1200,360 
+output DP-2 resolution 1920x1200 position 0,50 transform 270
+output HDMI-A-1 resolution 1920x1080@75Hz position 3120,0 transform 90
+
+output DP-1 bg /home/alx/.config/sway/wlp/gardenm.webp fill
+output DP-2 bg /home/alx/.config/sway/wlp/gardenl.webp fill
+output HDMI-A-1 bg /home/alx/.config/sway/wlp/gardenr.webp  fill
+
+
+# Reload the configuration file
+bindsym $mod+Shift+r reload
+
+# Moving around:
+# Move your focus around bindsym
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+
+# Move the focused window with the same, but add Shift
+    bindsym $mod+Shift+$left move left
+    bindsym $mod+Shift+$down move down
+    bindsym $mod+Shift+$up move up
+    bindsym $mod+Shift+$right move right
+#
+# Workspaces:
+
+
+    # outputs
+    workspace 1 output DP-1
+    workspace 2 output DP-1
+    workspace 3 output DP-1
+    workspace 4 output DP-1
+    workspace 5 output HDMI-A-1
+    workspace 6 output HDMI-A-1
+    workspace 7 output HDMI-A-1
+    workspace 8 output DP-2
+    workspace 9 output DP-2
+    workspace 10 output DP-2
+
+    # Switch to workspace
+    bindsym $mod+1 workspace number 1
+    bindsym $mod+2 workspace number 2
+    bindsym $mod+3 workspace number 3
+    bindsym $mod+4 workspace number 4
+    bindsym $mod+5 workspace number 5
+    bindsym $mod+6 workspace number 6
+    bindsym $mod+7 workspace number 7
+    bindsym $mod+8 workspace number 8
+    bindsym $mod+9 workspace number 9
+    bindsym $mod+0 workspace number 10
+    bindsym $mod+minus workspace number 11
+    bindsym $mod+equal workspace number 12
+
+    # Move focused container to workspace
+    bindsym $mod+Shift+1 move container to workspace number 1
+    bindsym $mod+Shift+2 move container to workspace number 2
+    bindsym $mod+Shift+3 move container to workspace number 3
+    bindsym $mod+Shift+4 move container to workspace number 4
+    bindsym $mod+Shift+5 move container to workspace number 5
+    bindsym $mod+Shift+6 move container to workspace number 6
+    bindsym $mod+Shift+7 move container to workspace number 7
+    bindsym $mod+Shift+8 move container to workspace number 8
+    bindsym $mod+Shift+9 move container to workspace number 9
+    bindsym $mod+Shift+0 move container to workspace number 10
+    bindsym $mod+Shift+minus move container to workspace number 11
+    bindsym $mod+Shift+equal move container to workspace number 12
+
+
+# Floating
+    bindsym $mod+Shift+space floating toggle
+    bindsym $mod+space focus mode_toggle
+    floating_modifier $mod normal
+
+# Scratchpad:
+    bindsym $mod+Shift+slash move scratchpad
+    bindsym $mod+slash scratchpad show
+
+# Resizing containers:
+mode "resize" {
+    bindsym $left resize grow  width 10px
+    bindsym $down resize shrink height 10px
+    bindsym $up resize grow height 10px
+    bindsym $right resize shrink width 10px
+
+    # Return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+#gaps
+gaps inner 5
+gaps outer 5
+
+bindsym $mod+apostrophe gaps inner all plus 1, gaps outer all plus 1 
+bindsym $mod+semicolon gaps inner all minus 1, gaps outer all minus 1 
+bindsym $mod+Shift+apostrophe gaps inner all set 2, gaps outer all set 2
+bindsym $mod+Shift+semicolon gaps inner all set 0, gaps outer all set 0
+
+# Status Bar:
+
+bar {
+    id bar-0
+    swaybar_command waybar
+
+}
+

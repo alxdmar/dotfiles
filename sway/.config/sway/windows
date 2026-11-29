@@ -1,0 +1,20 @@
+# vim: ft=i3config
+# Window borders configuration
+default_border pixel 2
+default_floating_border pixel 2
+
+# Gaps
+gaps inner 5
+gaps outer 5
+
+bindsym $mod+apostrophe gaps inner all plus 1, gaps outer all plus 1 
+bindsym $mod+semicolon gaps inner all minus 1, gaps outer all minus 1 
+bindsym $mod+Shift+apostrophe gaps inner all set 2, gaps outer all set 2
+bindsym $mod+Shift+semicolon gaps inner all set 0, gaps outer all set 0
+
+# Scratchpad:
+bindsym $mod+Shift+p move scratchpad
+bindsym $mod+p scratchpad show
+
+#center windows
+for_window [app_id="^brave$"] floating enable, resize set 700 500, move position center

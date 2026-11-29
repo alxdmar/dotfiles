@@ -1,0 +1,19 @@
+# vim: ft=swayconfig
+# Monitor outputs
+output HDMI-A-3 resolution 1920x1200 position 1200,1080
+output HDMI-A-2 resolution 1920x1200 position 0,750 transform 270
+
+# wallpaper random on load
+output * bg $(find ~/Documents/Imagenes/Wallpaper -type f | shuf -n 1) fill
+
+## Scripts to do fun things
+
+#Monitor backlights
+bindsym $mod+bracketright exec --no-startup-id light.sh up
+bindsym $mod+bracketleft exec --no-startup-id light.sh down
+
+#gammastep togle
+bindsym $mod+Tab exec --no-startup-id screen_temperature.sh
+
+# Turn on and off Second monitor
+bindsym $mod+BackSpace output "HDMI-A-2" toggle

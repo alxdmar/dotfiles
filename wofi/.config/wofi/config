@@ -1,0 +1,18 @@
+
+
+monitor=HDMI-A-3
+use_search_box=false
+
+# Vim-style directional navigation (keep arrow keys as fallback)
+key_up=Ctrl-p,Ctrl-k
+key_down=Ctrl-n,Ctrl-j
+key_expand=Ctrl-e
+key_exit=Escape,Ctrl-q
+
+# Optional: Tab/Shift-Tab equivalents and page jumps
+#key_forward=Tab,Ctrl-n
+#key_backward=Shift-ISO_Left_Tab,Ctrl-p
+key_pgup=Page_Up,Ctrl-u
+key_pgdn=Page_Down,Ctrl-d
+
+

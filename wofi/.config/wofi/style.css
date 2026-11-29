@@ -1,0 +1,39 @@
+* {
+    font-family: "ComicShanns Mono Nerd Font", monospace;
+    font-size: 12pt;
+}
+
+window {
+    background-color: #282828;
+    border: 1px solid #689d68;
+}
+
+#input {
+    margin: 5px;
+    border: none;
+    color: #D79921;
+    background-color: #1d2021;
+}
+
+#inner-box,
+#outer-box {
+    margin: 5px;
+    background-color: #282828;
+}
+
+#entry {
+    padding: 5px 5px;
+}
+
+#text {
+    color: #D79921;
+}
+
+#entry:selected {
+    background-color: #689d68;
+}
+
+#text:selected {
+    color: #1d2021;
+    font-weight: bold;
+}
