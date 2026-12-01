@@ -19,4 +19,6 @@ mkdir -p \
   "$HOME/.local/share/fonts" \
   "$HOME/.local/bin"
 
-stow */
+stow alacrity fastfetch nvim ranger sway waybar wofi fonts scripts
+
+sudo stow keyd -t /
